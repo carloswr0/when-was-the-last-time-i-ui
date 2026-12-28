@@ -63,9 +63,9 @@ const IncomingDeadlines = () => {
     enabled: Boolean(userId),
   });
 
-  const userReminders = remindersResponse?.data?.reminders ?? [];
+  const userReminders = remindersResponse?.data?.reminders;
   const sortedReminders = useMemo(
-    () => sortRemindersByLastUpdatedAt(userReminders),
+    () => sortRemindersByLastUpdatedAt(userReminders ?? []),
     [userReminders],
   );
   const remindersErrorMsg = remindersIsError ? getErrorMessage(remindersError) : undefined;
