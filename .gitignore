@@ -29,6 +29,7 @@ Environment variables
 .env
 .env.*
 !.env.example
+!.env.development.local.sample
 
 TypeScript
 

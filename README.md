@@ -17,13 +17,25 @@ npm install
 
 ### Environment
 
-Create a `.env` (or `.env.local`) in the project root. The app reads the backend base URL from Vite’s public env prefix:
+For local development, copy the sample file and adjust the values:
+
+```bash
+cp .env.development.local.sample .env.development.local
+```
+
+Vite only loads this file in development mode (`npm run dev`), so local values stay out of production builds. The app requires:
 
 | Variable             | Description                             |
 | -------------------- | --------------------------------------- |
 | `VITE_URL_BACKEND`   | Base URL of the API (e.g. `https://…`) |
 
-Configuration is exposed in `config/environment.config.ts` as `ENVIRONTMENT.URL_BACKEND`.
+Configuration is exposed in `config/environment.config.ts` as `ENVIRONTMENT.URL_BACKEND`. The app throws an error on load if the variable is missing.
+
+For deployed environments, set `VITE_URL_BACKEND` in the hosting provider (in Vercel: Project → Settings → Environment Variables, per environment). Values are fixed at build time, so redeploy after changing one.
+
+To test a production build locally, set the variable in `.env.production.local`, then run `npm run build` and `npm run preview`.
+
+`VITE_*` values are included in the browser bundle, so never put secrets in them.
 
 ## Scripts
 
